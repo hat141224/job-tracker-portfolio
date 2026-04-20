@@ -95,7 +95,7 @@ export const PROJECTS = [
     color: '#10B981',
     title: 'Job Tracker Dashboard',
     desc: 'Production-ready React dashboard for tracking job applications — search, bookmarking, status updates, analytics & notes.',
-    tech: ['React', 'Context API', 'React Router', 'Tailwind CSS'],
+    tech: ['React.js','Javascript','React Hooks','HTML5','CSS3','Responsive Web Design','UI/UX Design'],
     github: 'https://github.com/henitailor',
     live: '#',
   },
