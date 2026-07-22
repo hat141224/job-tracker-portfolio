@@ -222,7 +222,7 @@ const { useState, useEffect, useRef, useCallback } = React;
 const NAV_LINKS = ['About','Skills','Experience','Projects','Contact'];
 
 const SKILLS = {
-  'Frontend': [
+  '': [
     { name:'Angular',        pct:90 },
     { name:'React',          pct:75 },
     { name:'TypeScript',     pct:80 },
@@ -262,7 +262,7 @@ const EXPERIENCE = [
     location:'India',
     points: [
       'Developed and maintained Angular applications for multiple enterprise clients, delivering responsive and reusable UI components.',
-      'Integrated frontend modules with Spring Boot REST APIs for seamless and efficient data exchange.',
+      'Integrated  modules with Spring Boot REST APIs for seamless and efficient data exchange.',
       'Implemented Keycloak authentication & role-based access control, significantly enhancing application security.',
       'Collaborated in cross-functional Agile teams using GitLab, ensuring smooth development workflows.',
       'Resolved UI defects, optimised performance, and supported production deployments.',
@@ -453,7 +453,7 @@ function Navbar({ active }) {
 
 /* ──────────────── HERO ──────────────── */
 function Hero() {
-  const ROLES = ['Frontend Developer','Angular Developer','React Developer','Full Stack Developer','UI Engineer'];
+  const ROLES = ['Full Stack Developer','Angular Developer','Frontend Developer'];
   const typed = useTypewriter(ROLES, 80);
 
   const delayStyle = d => ({ animation:`fadeInUp 0.65s ease ${d}s both` });
@@ -479,7 +479,7 @@ function Hero() {
         <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'22px', ...delayStyle(0) }}>
           <div style={{ width:'40px', height:'1px', background:'var(--accent)' }} />
           <span style={{ color:'var(--accent)', fontWeight:'700', fontSize:'13px', letterSpacing:'2.5px', textTransform:'uppercase' }}>
-            Hello World, I'm
+            Hello, I'm
           </span>
         </div>
 
@@ -564,7 +564,7 @@ function About() {
             
             <div>
               <p style={{ color:'var(--muted)', lineHeight:1.9, fontSize:'16px', marginBottom:'18px' }}>
-                I'm a <strong style={{ color:'var(--text)' }}>detail-oriented Frontend & Full Stack Developer</strong> with over 2 years of experience designing, developing, and deploying enterprise-level web applications in Agile environments.
+                I'm a <strong style={{ color:'var(--text)' }}>detail-oriented Full Stack Developer</strong> with over 2 years of experience designing, developing, and deploying enterprise-level web applications in Agile environments.
               </p>
               <p style={{ color:'var(--muted)', lineHeight:1.9, fontSize:'16px', marginBottom:'18px' }}>
                 My core strength is building <strong style={{ color:'var(--accent)' }}>beautiful, responsive user interfaces</strong> with Angular and React, backed by secure Spring Boot APIs and Keycloak-based authentication.
