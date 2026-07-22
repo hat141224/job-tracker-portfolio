@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heni Tailor — Frontend Developer</title>
+  <title>Heni Tailor — Full Stack Developer</title>
   <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -256,7 +256,7 @@ const ALL_TECH = ['Angular','React','TypeScript','JavaScript','Java','Spring Boo
 
 const EXPERIENCE = [
   {
-    role:    'Frontend Developer (Angular)',
+    role:    'Full Stack Developer (Angular)',
     company: 'Potent Global Solutions',
     period:  'Feb 2023 – Oct 2025',
     location:'India',
@@ -286,13 +286,13 @@ const PROJECTS = [
     tech: ['Angular','Bootstrap','REST APIs','GitLab'],
     github:'#', live:'#',
   },
-  {
-    icon:'📊', color:'#10B981',
-    title:'Job Tracker Dashboard',
-    desc: 'Production-ready React dashboard for managing job applications — featuring search, bookmarking, status tracking, analytics & notes, built with Context API and React Router.',
-    tech: ['React.js','Javascript','React Hooks','HTML5','CSS3','Responsive Web Design','UI/UX Design'],
-    github:'#', live:'#',
-  },
+  // {
+  //   icon:'📊', color:'#10B981',
+  //   title:'Job Tracker Dashboard',
+  //   desc: 'Production-ready React dashboard for managing job applications — featuring search, bookmarking, status tracking, analytics & notes, built with Context API and React Router.',
+  //   tech: ['React.js','Javascript','React Hooks','HTML5','CSS3','Responsive Web Design','UI/UX Design'],
+  //   github:'#', live:'#',
+  // },
 ];
 
 const SOCIAL = [
@@ -570,7 +570,7 @@ function About() {
                 My core strength is building <strong style={{ color:'var(--accent)' }}>beautiful, responsive user interfaces</strong> with Angular and React, backed by secure Spring Boot APIs and Keycloak-based authentication.
               </p>
               <p style={{ color:'var(--muted)', lineHeight:1.9, fontSize:'16px', marginBottom:'36px' }}>
-                Now based in <strong style={{ color:'var(--text)' }}>Pickering, Ontario 🍁</strong>, I'm actively seeking frontend developer opportunities across Canada, while expanding my AWS cloud expertise.
+                Now based in <strong style={{ color:'var(--text)' }}>Pickering, Ontario 🍁</strong>, I'm actively seeking full stack developer opportunities across Canada, while expanding my AWS cloud expertise.
               </p>
               <div style={{ display:'flex', flexWrap:'wrap', gap:'8px' }}>
                 {['✅ Available to Work','🌐 Open to Remote','🇨🇦 Canada-Based'].map(b => (
@@ -584,7 +584,7 @@ function About() {
                 { icon:'🎓', label:'Education',   value:'MCA — Gujarat Technological University' },
                 { icon:'📍', label:'Location',    value:'Pickering, Ontario, Canada' },
                 { icon:'💼', label:'Experience',  value:'2+ Yrs Enterprise Development' },
-                { icon:'🚀', label:'Focus Area',  value:'Frontend & Cloud Engineering' },
+                { icon:'🚀', label:'Focus Area',  value:'Full Stack Development' },
               ].map(item => (
                 <div key={item.label} className="card" style={{ padding:'22px' }}>
                   <div style={{ fontSize:'30px', marginBottom:'10px' }}>{item.icon}</div>
@@ -787,7 +787,7 @@ function Contact() {
             {/* Left info */}
             <div>
               <p style={{ color:'var(--muted)', fontSize:'16px', lineHeight:1.85, marginBottom:'36px' }}>
-                I'm actively open to frontend developer opportunities across Canada. Whether you have a role, project, or just want to connect — my inbox is always open. Let's build something great together.
+                I'm actively open to full stack developer opportunities across Canada. Whether you have a role, project, or just want to connect — my inbox is always open. Let's build something great together.
               </p>
 
               {[
