@@ -3,6 +3,1925 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Heni Tailor | Full Stack Developer</title>
+
+  <meta
+    name="description"
+    content="Heni Tailor - Full Stack Developer specializing in Java, Angular, React, Spring Boot and modern web applications."
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- React -->
+  <script
+    crossorigin
+    src="https://unpkg.com/react@18/umd/react.development.js"
+  ></script>
+
+  <script
+    crossorigin
+    src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+  ></script>
+
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #0b0d10;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    ::selection {
+      background: #f97316;
+      color: #fff;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 13, 16, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      height: 72px;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: "Poppins", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #f97316;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #b7bcc4;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #f97316;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* =========================
+       GENERAL
+    ========================= */
+
+    .container {
+      width: 100%;
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 25px;
+    }
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: #f97316;
+    }
+
+    .section-subtitle {
+      color: #9298a1;
+      margin-bottom: 45px;
+      max-width: 650px;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      background:
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(249, 115, 22, 0.12),
+          transparent 35%
+        );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-small {
+      color: #f97316;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(45px, 7vw, 76px);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #f97316;
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      color: #d2d5da;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: #9ba1aa;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #f97316;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: #383d44;
+      color: #ddd;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #f97316;
+      color: #f97316;
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-circle {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      border: 1px solid rgba(249,115,22,0.35);
+      background: linear-gradient(
+        145deg,
+        #15191f,
+        #0e1013
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 80px rgba(249,115,22,0.08),
+        inset 0 0 40px rgba(255,255,255,0.02);
+    }
+
+    .profile-initial {
+      font-family: "Poppins", sans-serif;
+      font-size: 100px;
+      font-weight: 800;
+      color: #f97316;
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      background: #0e1115;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #a5abb4;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .about-info {
+      display: grid;
+      gap: 15px;
+    }
+
+    .info-card {
+      padding: 20px;
+      border: 1px solid #252a31;
+      background: #111419;
+      border-radius: 10px;
+    }
+
+    .info-card h4 {
+      color: #f97316;
+      font-size: 13px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .info-card p {
+      color: #d5d8dc;
+      font-size: 14px;
+    }
+
+    /* =========================
+       SKILLS
+    ========================= */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 22px;
+      background: #111419;
+      border: 1px solid #242930;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(249,115,22,0.5);
+      transform: translateY(-3px);
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      padding: 6px 10px;
+      background: #191d22;
+      border: 1px solid #2a3037;
+      color: #bfc4ca;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    /* =========================
+       EXPERIENCE
+    ========================= */
+
+    .experience {
+      background: #0e1115;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 850px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #2a2f35;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 45px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 1px;
+      top: 7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f97316;
+      border: 3px solid #0e1115;
+    }
+
+    .timeline-item h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .company {
+      color: #f97316;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .date {
+      color: #727983;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item p {
+      color: #9ba1aa;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item ul {
+      padding-left: 18px;
+      color: #9ba1aa;
+      font-size: 14px;
+    }
+
+    .timeline-item li {
+      margin-bottom: 7px;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #111419;
+      border: 1px solid #242930;
+      border-radius: 10px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249,115,22,0.45);
+    }
+
+    .project-number {
+      color: #f97316;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #9299a2;
+      font-size: 14px;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .project-tech span {
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: #191d22;
+      color: #b9bec5;
+    }
+
+    .project-link {
+      color: #f97316;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .project-link:hover {
+      color: #fb923c;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      background: #0e1115;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 60px;
+    }
+
+    .contact-info h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .contact-info > p {
+      color: #9299a2;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #181c21;
+      color: #f97316;
+      flex-shrink: 0;
+    }
+
+    .contact-item small {
+      display: block;
+      color: #707780;
+      font-size: 11px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: #d2d5da;
+      font-size: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .social-link {
+      padding: 9px 14px;
+      border: 1px solid #2b3037;
+      border-radius: 6px;
+      color: #bfc4ca;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .social-link:hover {
+      color: #f97316;
+      border-color: #f97316;
+    }
+
+    .contact-form {
+      background: #111419;
+      border: 1px solid #242930;
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: #c9cdd2;
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #0c0f12;
+      border: 1px solid #2a3037;
+      color: #fff;
+      border-radius: 6px;
+      padding: 12px 13px;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #f97316;
+    }
+
+    .form-group textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 15px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: #86efac;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top: 1px solid #20252b;
+      padding: 25px 0;
+      background: #0b0d10;
+    }
+
+    .footer-content {
+      max-width: 1150px;
+      padding: 0 25px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-content p {
+      color: #707780;
+      font-size: 12px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 120px;
+        padding-bottom: 80px;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .profile-circle {
+        width: 210px;
+        height: 210px;
+      }
+
+      .profile-initial {
+        font-size: 75px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: #0b0d10;
+        border-bottom: 1px solid #22272e;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-top: 1px solid #1e2329;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 15px 25px;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .section-title {
+        font-size: 30px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        gap: 35px;
+      }
+
+      .contact-form {
+        padding: 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const {
+      useState,
+      useEffect,
+      useRef
+    } = React;
+
+
+    /* =========================================================
+       EMAILJS INITIALIZATION
+       ========================================================= */
+
+    emailjs.init({
+      publicKey: "Bm905_v2zIS03ZkZw"
+    });
+
+
+    /* =========================================================
+       SCROLL REVEAL
+       ========================================================= */
+
+    function useScrollReveal() {
+      const ref = useRef(null);
+
+      useEffect(() => {
+        const element = ref.current;
+
+        if (!element) return;
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              element.style.opacity = "1";
+              element.style.transform = "translateY(0)";
+            }
+          },
+          { threshold: 0.1 }
+        );
+
+        observer.observe(element);
+
+        return () => observer.disconnect();
+      }, []);
+
+      return ref;
+    }
+
+
+    /* =========================================================
+       NAVBAR
+       ========================================================= */
+
+    function Navbar() {
+
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      const closeMenu = () => {
+        setMenuOpen(false);
+      };
+
+      return (
+        <nav className="navbar">
+
+          <div className="nav-container">
+
+            <a href="#home" className="logo">
+              Heni<span>.</span>
+            </a>
+
+            <button
+              className="mobile-menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? "×" : "☰"}
+            </button>
+
+            <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+
+              <li>
+                <a href="#home" onClick={closeMenu}>Home</a>
+              </li>
+
+              <li>
+                <a href="#about" onClick={closeMenu}>About</a>
+              </li>
+
+              <li>
+                <a href="#skills" onClick={closeMenu}>Skills</a>
+              </li>
+
+              <li>
+                <a href="#experience" onClick={closeMenu}>Experience</a>
+              </li>
+
+              <li>
+                <a href="#projects" onClick={closeMenu}>Projects</a>
+              </li>
+
+              <li>
+                <a href="#contact" onClick={closeMenu}>Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </nav>
+      );
+    }
+
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    function Hero() {
+
+      return (
+        <section className="hero" id="home">
+
+          <div className="container">
+
+            <div className="hero-grid">
+
+              <div>
+
+                <div className="hero-small">
+                  HELLO, I'M
+                </div>
+
+                <h1>
+                  Heni <span>Tailor</span>
+                </h1>
+
+                <h2>
+                  Full Stack Developer
+                </h2>
+
+                <p className="hero-description">
+                  I build modern, responsive web applications using
+                  Java, Angular, React, Spring Boot and other web
+                  technologies. I enjoy creating clean and practical
+                  solutions for real-world business needs.
+                </p>
+
+                <div className="hero-buttons">
+
+                  <a
+                    href="#projects"
+                    className="btn btn-primary"
+                  >
+                    View My Work
+                  </a>
+
+                  <a
+                    href="#contact"
+                    className="btn btn-outline"
+                  >
+                    Contact Me
+                  </a>
+
+                </div>
+
+              </div>
+
+
+              <div className="hero-card">
+
+                <div className="profile-circle">
+
+                  <div className="profile-initial">
+                    HT
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       ABOUT
+       ========================================================= */
+
+    function About() {
+
+      const ref = useScrollReveal();
+
+      return (
+        <section id="about" className="about">
+
+          <div className="container">
+
+            <div
+              ref={ref}
+              style={{
+                opacity: 0,
+                transform: "translateY(25px)",
+                transition: "all 0.7s ease"
+              }}
+            >
+
+              <h2 className="section-title">
+                About <span>Me</span>
+              </h2>
+
+              <p className="section-subtitle">
+                A developer focused on building useful, clean and
+                responsive web applications.
+              </p>
+
+
+              <div className="about-grid">
+
+                <div className="about-text">
+
+                  <p>
+                    I am a Full Stack Developer with experience working
+                    with Java, Angular and Spring Boot, along with
+                    modern frontend technologies.
+                  </p>
+
+                  <p>
+                    I enjoy working across both frontend and backend
+                    development, creating responsive interfaces,
+                    connecting APIs and working with databases.
+                  </p>
+
+                  <p>
+                    I am continuously learning new technologies and
+                    improving my development skills through practical
+                    projects and real-world applications.
+                  </p>
+
+                </div>
+
+
+                <div className="about-info">
+
+                  <div className="info-card">
+
+                    <h4>Education</h4>
+
+                    <p>
+                      Master of Computer Applications (MCA)
+                    </p>
+
+                  </div>
+
+
+                  <div className="info-card">
+
+                    <h4>Location</h4>
+
+                    <p>
+                      Pickering, Ontario, Canada
+                    </p>
+
+                  </div>
+
+
+                  <div className="info-card">
+
+                    <h4>Focus</h4>
+
+                    <p>
+                      Full Stack Development & Web Applications
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       SKILLS
+       ========================================================= */
+
+    function Skills() {
+
+      const ref = useScrollReveal();
+
+      const skillGroups = [
+
+        {
+          title: "Frontend",
+          skills: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "TypeScript",
+            "Angular",
+            "React",
+            "Bootstrap",
+            "Tailwind CSS"
+          ]
+        },
+
+        {
+          title: "Backend",
+          skills: [
+            "Java",
+            "Spring Boot",
+            "REST APIs",
+            "Hibernate",
+            "Node.js"
+          ]
+        },
+
+        {
+          title: "Database & Tools",
+          skills: [
+            "MySQL",
+            "PostgreSQL",
+            "Git",
+            "GitHub",
+            "VS Code",
+            "SQL"
+          ]
+        },
+
+        {
+          title: "Cloud",
+          skills: [
+            "AWS",
+            "EC2",
+            "S3",
+            "IAM",
+            "RDS"
+          ]
+        },
+
+        {
+          title: "Development",
+          skills: [
+            "API Integration",
+            "Responsive Design",
+            "CRUD Applications",
+            "Component Development",
+            "Debugging"
+          ]
+        },
+
+        {
+          title: "Other",
+          skills: [
+            "GitHub Copilot",
+            "AI-Assisted Development",
+            "Problem Solving",
+            "Agile Development"
+          ]
+        }
+
+      ];
+
+      return (
+        <section id="skills">
+
+          <div className="container">
+
+            <div
+              ref={ref}
+              style={{
+                opacity: 0,
+                transform: "translateY(25px)",
+                transition: "all 0.7s ease"
+              }}
+            >
+
+              <h2 className="section-title">
+                My <span>Skills</span>
+              </h2>
+
+              <p className="section-subtitle">
+                Technologies and tools I have worked with or learned
+                through professional and personal projects.
+              </p>
+
+
+              <div className="skills-grid">
+
+                {skillGroups.map((group, index) => (
+
+                  <div
+                    className="skill-card"
+                    key={index}
+                  >
+
+                    <h3>
+                      {group.title}
+                    </h3>
+
+                    <div className="skill-list">
+
+                      {group.skills.map((skill, i) => (
+
+                        <span
+                          className="skill-tag"
+                          key={i}
+                        >
+                          {skill}
+                        </span>
+
+                      ))}
+
+                    </div>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       EXPERIENCE
+       ========================================================= */
+
+    function Experience() {
+
+      const ref = useScrollReveal();
+
+      return (
+        <section id="experience" className="experience">
+
+          <div className="container">
+
+            <div
+              ref={ref}
+              style={{
+                opacity: 0,
+                transform: "translateY(25px)",
+                transition: "all 0.7s ease"
+              }}
+            >
+
+              <h2 className="section-title">
+                Work <span>Experience</span>
+              </h2>
+
+              <p className="section-subtitle">
+                My professional development experience and technical
+                background.
+              </p>
+
+
+              <div className="timeline">
+
+                <div className="timeline-item">
+
+                  <div className="timeline-dot"></div>
+
+                  <h3>
+                    Full Stack Developer
+                  </h3>
+
+                  <div className="company">
+                    Potent Global Solutions
+                  </div>
+
+                  <div className="date">
+                    February 2023 – October 2025
+                  </div>
+
+                  <p>
+                    Worked on web application development using
+                    frontend and backend technologies.
+                  </p>
+
+                  <ul>
+
+                    <li>
+                      Developed and maintained web application
+                      interfaces using Angular and JavaScript.
+                    </li>
+
+                    <li>
+                      Worked with Java, Spring Boot and REST APIs
+                      for backend development.
+                    </li>
+
+                    <li>
+                      Worked with SQL databases and application data.
+                    </li>
+
+                    <li>
+                      Collaborated on application features,
+                      debugging and improvements.
+                    </li>
+
+                  </ul>
+
+                </div>
+
+
+                <div className="timeline-item">
+
+                  <div className="timeline-dot"></div>
+
+                  <h3>
+                    MCA – Master of Computer Applications
+                  </h3>
+
+                  <div className="company">
+                    Gujarat Technological University
+                  </div>
+
+                  <div className="date">
+                    India
+                  </div>
+
+                  <p>
+                    Postgraduate education in computer applications,
+                    software development and related technologies.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       PROJECTS
+       ========================================================= */
+
+    function Projects() {
+
+      const ref = useScrollReveal();
+
+      const projects = [
+
+        {
+          number: "01",
+          title: "Enterprise Client Management System",
+          description:
+            "A web application designed to manage client information, records and business-related data through a structured application interface.",
+          technologies:
+            ["Java", "Spring Boot", "Angular", "REST API", "SQL"]
+        },
+
+        {
+          number: "02",
+          title: "Consultancy Services Web Application",
+          description:
+            "A responsive web application for presenting consultancy services and providing users with an easy-to-use online interface.",
+          technologies:
+            ["HTML", "CSS", "JavaScript", "Responsive Design"]
+        },
+
+        {
+          number: "03",
+          title: "Job Tracker Dashboard",
+          description:
+            "A React-based dashboard for organizing and tracking job applications with reusable components and client-side routing.",
+          technologies:
+            ["React", "Context API", "React Router", "Tailwind CSS"]
+        }
+
+      ];
+
+
+      return (
+        <section id="projects">
+
+          <div className="container">
+
+            <div
+              ref={ref}
+              style={{
+                opacity: 0,
+                transform: "translateY(25px)",
+                transition: "all 0.7s ease"
+              }}
+            >
+
+              <h2 className="section-title">
+                Featured <span>Projects</span>
+              </h2>
+
+              <p className="section-subtitle">
+                Selected projects demonstrating my frontend,
+                backend and application development skills.
+              </p>
+
+
+              <div className="projects-grid">
+
+                {projects.map((project, index) => (
+
+                  <div
+                    className="project-card"
+                    key={index}
+                  >
+
+                    <div className="project-number">
+                      {project.number}
+                    </div>
+
+                    <h3>
+                      {project.title}
+                    </h3>
+
+                    <p>
+                      {project.description}
+                    </p>
+
+                    <div className="project-tech">
+
+                      {project.technologies.map(
+                        (tech, i) => (
+
+                          <span key={i}>
+                            {tech}
+                          </span>
+
+                        )
+                      )}
+
+                    </div>
+
+                    <a
+                      href="#contact"
+                      className="project-link"
+                    >
+                      Discuss Project →
+                    </a>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       CONTACT
+       ========================================================= */
+
+    function Contact() {
+
+      const ref = useScrollReveal();
+
+      const [form, setForm] = useState({
+        name: "",
+        email: "",
+        message: ""
+      });
+
+      const [sent, setSent] = useState(false);
+
+      const [loading, setLoading] = useState(false);
+
+      const [error, setError] = useState("");
+
+
+      const setField = (field) => (event) => {
+
+        setForm((previous) => ({
+          ...previous,
+          [field]: event.target.value
+        }));
+
+      };
+
+
+      const handleSubmit = async (event) => {
+
+        event.preventDefault();
+
+        setLoading(true);
+        setSent(false);
+        setError("");
+
+
+        /*
+          These variable names must match the variables
+          used inside your EmailJS templates.
+        */
+
+        const templateParams = {
+
+          name: form.name,
+
+          email: form.email,
+
+          message: form.message,
+
+          to_email: "henytailor1@gmail.com",
+
+          reply_to: form.email
+
+        };
+
+
+        try {
+
+          /*
+            1. SEND MESSAGE TO HENI
+          */
+
+          await emailjs.send(
+            "service_ejjiq87",
+            "template_jo8u7ik",
+            templateParams
+          );
+
+
+          /*
+            2. SEND AUTOMATIC REPLY TO VISITOR
+          */
+
+          await emailjs.send(
+            "service_ejjiq87",
+            "template_f8qfdgu",
+            templateParams
+          );
+
+
+          setSent(true);
+
+          setForm({
+            name: "",
+            email: "",
+            message: ""
+          });
+
+
+          setTimeout(() => {
+            setSent(false);
+          }, 6000);
+
+
+        } catch (emailError) {
+
+          console.error(
+            "EmailJS Error:",
+            emailError
+          );
+
+          setError(
+            "Sorry, your message could not be sent. Please try again or contact me directly by email."
+          );
+
+        } finally {
+
+          setLoading(false);
+
+        }
+
+      };
+
+
+      return (
+        <section id="contact" className="contact">
+
+          <div className="container">
+
+            <div
+              ref={ref}
+              style={{
+                opacity: 0,
+                transform: "translateY(25px)",
+                transition: "all 0.7s ease"
+              }}
+            >
+
+              <h2 className="section-title">
+                Get In <span>Touch</span>
+              </h2>
+
+              <p className="section-subtitle">
+                Have a project, opportunity or question?
+                Feel free to send me a message.
+              </p>
+
+
+              <div className="contact-grid">
+
+
+                {/* CONTACT INFORMATION */}
+
+                <div className="contact-info">
+
+                  <h3>
+                    Let's Connect
+                  </h3>
+
+                  <p>
+                    I'm open to discussing software development
+                    opportunities, projects and professional
+                    collaborations.
+                  </p>
+
+
+                  <div className="contact-item">
+
+                    <div className="contact-icon">
+                      ✉
+                    </div>
+
+                    <div>
+
+                      <small>
+                        Email
+                      </small>
+
+                      <a href="mailto:henytailor1@gmail.com">
+                        henytailor1@gmail.com
+                      </a>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="contact-item">
+
+                    <div className="contact-icon">
+                      ☎
+                    </div>
+
+                    <div>
+
+                      <small>
+                        Phone
+                      </small>
+
+                      <a href="tel:+14373667693">
+                        +1 (437) 366-7693
+                      </a>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="contact-item">
+
+                    <div className="contact-icon">
+                      📍
+                    </div>
+
+                    <div>
+
+                      <small>
+                        Location
+                      </small>
+
+                      <span>
+                        Pickering, Ontario, Canada
+                      </span>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="social-links">
+
+                    <a
+                      href="https://linkedin.com/in/heni-tailor23"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-link"
+                    >
+                      LinkedIn
+                    </a>
+
+                    <a
+                      href="https://github.com/hat141224"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-link"
+                    >
+                      GitHub
+                    </a>
+
+                  </div>
+
+                </div>
+
+
+                {/* CONTACT FORM */}
+
+                <form
+                  className="contact-form"
+                  onSubmit={handleSubmit}
+                >
+
+                  <div className="form-group">
+
+                    <label htmlFor="name">
+                      Your Name
+                    </label>
+
+                    <input
+                      id="name"
+                      type="text"
+                      value={form.name}
+                      onChange={setField("name")}
+                      placeholder="Enter your name"
+                      required
+                    />
+
+                  </div>
+
+
+                  <div className="form-group">
+
+                    <label htmlFor="email">
+                      Your Email
+                    </label>
+
+                    <input
+                      id="email"
+                      type="email"
+                      value={form.email}
+                      onChange={setField("email")}
+                      placeholder="Enter your email"
+                      required
+                    />
+
+                  </div>
+
+
+                  <div className="form-group">
+
+                    <label htmlFor="message">
+                      Message
+                    </label>
+
+                    <textarea
+                      id="message"
+                      value={form.message}
+                      onChange={setField("message")}
+                      placeholder="Write your message..."
+                      required
+                    ></textarea>
+
+                  </div>
+
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary submit-button"
+                    disabled={loading}
+                  >
+
+                    {loading
+                      ? "Sending..."
+                      : "Send Message"
+                    }
+
+                  </button>
+
+
+                  {sent && (
+
+                    <div className="form-status success-message">
+
+                      ✓ Thank you! Your message has been sent
+                      successfully. A confirmation email has also
+                      been sent to you.
+
+                    </div>
+
+                  )}
+
+
+                  {error && (
+
+                    <div className="form-status error-message">
+
+                      {error}
+
+                    </div>
+
+                  )}
+
+                </form>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      );
+    }
+
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    function Footer() {
+
+      return (
+        <footer>
+
+          <div className="footer-content">
+
+            <p>
+              © {new Date().getFullYear()} Heni Tailor.
+              All rights reserved.
+            </p>
+
+            <p>
+              Designed & Built by Heni Tailor
+            </p>
+
+          </div>
+
+        </footer>
+      );
+
+    }
+
+
+    /* =========================================================
+       MAIN APP
+       ========================================================= */
+
+    function App() {
+
+      return (
+        <>
+          <Navbar />
+
+          <main>
+
+            <Hero />
+
+            <About />
+
+            <Skills />
+
+            <Experience />
+
+            <Projects />
+
+            <Contact />
+
+          </main>
+
+          <Footer />
+        </>
+      );
+
+    }
+
+
+    /* =========================================================
+       RENDER
+       ========================================================= */
+
+    ReactDOM
+      .createRoot(document.getElementById("root"))
+      .render(<App />);
+
+  </script>
+
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Heni Tailor — Full Stack Developer</title>
   <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
@@ -907,4 +2826,4 @@ function App() {
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 </body>
-</html>
+</html> -->
